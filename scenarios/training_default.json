@@ -1,0 +1,124 @@
+{
+  "id": "training_default",
+  "name": "Standard Operations — Q4 Cycle",
+  "category": "public_training",
+  "difficulty": "Intermediate",
+  "description": "Manage three critical industrial equipment materials across a 28-day production horizon.",
+  "defaultSeed": 4201,
+  "historyDays": 365,
+  "totalDays": 28,
+  "roundDays": 7,
+  "totalRounds": 4,
+  "expeditingEnabled": true,
+  "maxExpeditesPerGame": 2,
+  "costModel": {
+    "holdingCostPerUnitPerDay": 2.5,
+    "orderAdminCost": 500,
+    "expediteFee": 2000,
+    "downtimeCostPerHour": 3000,
+    "currencySymbol": "₹",
+    "disclaimer": "Illustrative scenario assumptions for simulation purposes, not industry averages."
+  },
+  "skus": [
+    {
+      "id": "SKU_A",
+      "name": "Material A",
+      "partCode": "MAT-A-104",
+      "unit": "units",
+      "supplierName": "Apex Precision Components",
+      "moq": 100,
+      "orderMultiple": 50,
+      "consumptionRatePerHour": 3,
+      "initialOnHand": 160,
+      "initialReserved": 20,
+      "initialOpenPO": {
+        "orderDay": -1,
+        "promisedLeadTime": 4,
+        "actualLeadTime": 4,
+        "quantity": 150
+      },
+      "demandProfile": {
+        "type": "stable",
+        "baseMean": 24,
+        "stdDev": 3.5,
+        "minDemand": 12
+      },
+      "leadTimeProfile": {
+        "type": "predictable",
+        "promisedDays": 4,
+        "meanDays": 4.2,
+        "stdDevDays": 0.6,
+        "minDays": 3,
+        "maxDays": 6
+      }
+    },
+    {
+      "id": "SKU_B",
+      "name": "Material B",
+      "partCode": "MAT-B-209",
+      "unit": "units",
+      "supplierName": "Vanguard Thermal Systems",
+      "moq": 150,
+      "orderMultiple": 50,
+      "consumptionRatePerHour": 4,
+      "initialOnHand": 140,
+      "initialReserved": 25,
+      "initialOpenPO": {
+        "orderDay": -1,
+        "promisedLeadTime": 5,
+        "actualLeadTime": 5,
+        "quantity": 150
+      },
+      "demandProfile": {
+        "type": "seasonal",
+        "baseMean": 20,
+        "peakMean": 52,
+        "stdDev": 4.5,
+        "cycleDays": 90,
+        "peakDurationDays": 28,
+        "phaseOffsetDays": 86,
+        "minDemand": 10
+      },
+      "leadTimeProfile": {
+        "type": "seasonal_correlated",
+        "promisedDays": 5,
+        "meanDays": 5.2,
+        "stdDevDays": 0.8,
+        "peakMeanDays": 9.0,
+        "peakStdDevDays": 1.8,
+        "minDays": 4,
+        "maxDays": 13
+      }
+    },
+    {
+      "id": "SKU_C",
+      "name": "Material C",
+      "partCode": "MAT-C-317",
+      "unit": "units",
+      "supplierName": "Kestrel Sensor Dynamics",
+      "moq": 100,
+      "orderMultiple": 25,
+      "consumptionRatePerHour": 2,
+      "initialOnHand": 110,
+      "initialReserved": 15,
+      "initialOpenPO": null,
+      "demandProfile": {
+        "type": "intermittent",
+        "zeroProb": 0.62,
+        "baseMean": 18,
+        "stdDev": 6,
+        "spikeProb": 0.1,
+        "spikeMin": 55,
+        "spikeMax": 95
+      },
+      "leadTimeProfile": {
+        "type": "variable",
+        "promisedDays": 5,
+        "meanDays": 6.2,
+        "stdDevDays": 2.6,
+        "minDays": 3,
+        "maxDays": 13
+      }
+    }
+  ]
+}
